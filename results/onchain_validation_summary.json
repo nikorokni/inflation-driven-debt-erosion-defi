@@ -1,0 +1,12 @@
+{
+  "sampling_rule": "3 deterministic duration quantiles per origination quarter among clean repaid spells <=14 days",
+  "requested": 44,
+  "validated": 44,
+  "failures": [],
+  "complete_endpoint_pairs": 44,
+  "opening_changed_count": 0,
+  "repayment_changed_count": 0,
+  "opening_changed_pct": 0.0,
+  "repayment_changed_pct": 0.0,
+  "scope": "Complete Vat logs within each reconstructed opening-to-repayment block interval; not a full-history urn replay."
+}

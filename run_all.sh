@@ -12,8 +12,14 @@ fi
 
 python "$replication_root/tests/test_borrower_cashflows.py"
 python "$replication_root/tests/test_daily_fx.py"
+python "$replication_root/tests/test_reviewer_robustness.py"
 python "$replication_root/analysis/reproduce_analysis.py"
 python "$replication_root/analysis/extended_robustness.py"
+python "$replication_root/analysis/reviewer_robustness.py"
+
+if [[ "${RUN_ONCHAIN_VALIDATION:-0}" == "1" ]]; then
+  python "$replication_root/analysis/onchain_validation.py"
+fi
 
 if command -v latexmk >/dev/null 2>&1; then
   (cd "$replication_root/manuscript" && latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex)
