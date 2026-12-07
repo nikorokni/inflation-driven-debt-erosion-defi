@@ -3,7 +3,13 @@
 **Counterfactual evidence from MakerDAO ETH-A draws**
 Niko Rokni Lamouki and Salma Soofiyan
 
-[Manuscript](manuscript/main.pdf) · [Annotated-manuscript response](documentation/ANNOTATED_MANUSCRIPT_RESPONSE.md) · [Earlier response for Salma](documentation/RESPONSE_TO_SALMA.pdf) · [Conditional cash-flow note](documentation/BORROWER_CASHFLOW_MODEL.pdf)
+**Full revised manuscript:** [PDF](manuscript/main.pdf) · [LaTeX](manuscript/main.tex)
+
+**Short IEEE conference version (6 pages):** [PDF](manuscript/short-ieee-conference/main.pdf) · [LaTeX source](manuscript/short-ieee-conference/main.tex)
+
+The short conference paper is an abridged IEEE-formatted version. The full manuscript and reproducibility package remain unchanged.
+
+[Annotated-manuscript response](documentation/ANNOTATED_MANUSCRIPT_RESPONSE.md) · [Earlier response for Salma](documentation/RESPONSE_TO_SALMA.pdf) · [Conditional cash-flow note](documentation/BORROWER_CASHFLOW_MODEL.pdf)
 
 [Round-2 reviewer response](documentation/RESPONSE_TO_REVIEWER_ROUND2.md)
 
