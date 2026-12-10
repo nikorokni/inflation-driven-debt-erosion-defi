@@ -5,7 +5,7 @@ Niko Rokni Lamouki and Salma Soofiyan
 
 **Full revised manuscript:** [PDF](manuscript/main.pdf) · [LaTeX](manuscript/main.tex)
 
-**Short IEEE conference version (6 pages):** [PDF](manuscript/short-ieee-conference/main.pdf) · [LaTeX source](manuscript/short-ieee-conference/main.tex)
+**Short IEEE conference version (5 pages):** [PDF](manuscript/short-ieee-conference/main.pdf) · [LaTeX source](manuscript/short-ieee-conference/main.tex)
 
 The short conference paper is an abridged IEEE-formatted version. The full manuscript and reproducibility package remain unchanged.
 

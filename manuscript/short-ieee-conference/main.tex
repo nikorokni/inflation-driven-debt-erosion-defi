@@ -1,32 +1,47 @@
-%!TEX program = pdflatex
+%!TEX program = xelatex
 \documentclass[conference]{IEEEtran}
 \IEEEoverridecommandlockouts
 
 \usepackage{amsmath,amssymb}
-\usepackage{newtxtext,newtxmath}
+\usepackage{fontspec}
+\setmainfont[
+  Path=fonts/,
+  UprightFont=NimbusRoman-Regular.otf,
+  BoldFont=NimbusRoman-Bold.otf,
+  ItalicFont=NimbusRoman-Italic.otf,
+  BoldItalicFont=NimbusRoman-BoldItalic.otf
+]{Nimbus Roman}
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{multirow}
 \usepackage{array}
 \usepackage{url}
-\usepackage[hidelinks]{hyperref}
 \usepackage{balance}
+\usepackage{iftex}
 
 \graphicspath{{figures/}}
 \setlength{\tabcolsep}{3.2pt}
 \renewcommand{\arraystretch}{1.04}
 
-\hypersetup{
-  pdftitle={FX-Driven Debt Erosion in Local-Currency DeFi Lending: Counterfactual Evidence from MakerDAO ETH-A Draws},
-  pdfauthor={Niko Rokni Lamouki; Salma Soofiyan; Amin Karami; Julie Wall},
-  pdfsubject={IEEE conference version},
-  pdfkeywords={DeFi, foreign exchange, MakerDAO, local-currency debt, borrower cash flow}
+\ifPDFTeX
+\pdfinfo{
+  /Title (FX-Driven Debt Erosion in Local-Currency Decentralized Finance Lending Using MakerDAO ETH-A Draws)
+  /Author (Niko Rokni Lamouki; Salma Soofiyan; Amin Karami; Julie Wall)
+  /Subject (IEEE conference paper)
+  /Keywords (decentralized finance; foreign exchange; local-currency borrowing; MakerDAO; borrower cash flow)
 }
+\else
+\AtBeginDocument{\special{pdf:docinfo <<
+  /Title (FX-Driven Debt Erosion in Local-Currency Decentralized Finance Lending Using MakerDAO ETH-A Draws)
+  /Author (Niko Rokni Lamouki; Salma Soofiyan; Amin Karami; Julie Wall)
+  /Subject (IEEE conference paper)
+  /Keywords (decentralized finance; foreign exchange; local-currency borrowing; MakerDAO; borrower cash flow)
+>>}}
+\fi
 
 \begin{document}
 
-\title{FX-Driven Debt Erosion in Local-Currency DeFi Lending:\\
-Counterfactual Evidence from MakerDAO ETH-A Draws}
+\title{FX-Driven Debt Erosion in Local-Currency Decentralized Finance Lending Using MakerDAO ETH-A Draws}
 
 \author{
 \IEEEauthorblockN{Niko Rokni Lamouki\IEEEauthorrefmark{1},
@@ -35,37 +50,37 @@ Amin Karami\IEEEauthorrefmark{1},
 Julie Wall\IEEEauthorrefmark{2}}
 \IEEEauthorblockA{\IEEEauthorrefmark{1}School of Architecture, Computing and Engineering, University of East London, London, UK}
 \IEEEauthorblockA{\IEEEauthorrefmark{2}School of Computing and Engineering, University of West London, London, UK\\
-Corresponding author: Niko Rokni Lamouki}
+Corresponding author: Niko Rokni Lamouki (nrokni@uel.ac.uk)}
 }
 
 \maketitle
 
 \begin{abstract}
-This paper studies whether borrowing in a weakening local currency can reduce a DeFi borrower's repayment burden after interest and transaction costs. We use the amounts and dates of 130,742 MakerDAO ETH-A draws to build hypothetical loans in Argentine pesos and Turkish lira. A smaller set of 7,105 reconstructed repaid positions had a median duration of 6.95 days. For these short positions, the typical net outcome was negative, and fewer than 16\% were profitable. Longer one-year scenarios sometimes produced positive results, but they were hypothetical and strongly affected by the selected observations and exchange-rate data. The findings also changed with financing costs, trade size, and whether results were measured by draw, vault, or total capital. Official exchange rates may not be available to real borrowers, especially in Argentina. The study therefore presents a transparent evaluation method, not evidence of guaranteed borrower profit, liquidation risk, or protocol solvency.
+This paper tests whether local-currency borrowing can reduce a decentralized-finance borrower's repayment burden after interest and transaction costs. Amounts and dates from 130,742 MakerDAO ETH-A draws parameterize hypothetical Argentine-peso and Turkish-lira loans. The 7,105 reconstructed repaid positions lasted a median 6.95 days. For these short positions, typical net outcomes were negative and fewer than 16\% were profitable. Imposed one-year scenarios sometimes became positive, but results depended strongly on sample selection and exchange-rate data. Outcomes also varied with financing costs, trade size, and whether observations were weighted by draw, vault, or capital. Official exchange rates may be inaccessible, especially in Argentina. The study therefore provides a transparent counterfactual evaluation method rather than evidence of guaranteed profit, liquidation risk, or protocol solvency.
 \end{abstract}
 
 \begin{IEEEkeywords}
-decentralized finance, foreign exchange, local-currency borrowing, MakerDAO, borrower cash flow, liquidation
+decentralized finance, foreign exchange, local-currency borrowing, MakerDAO, borrower cash flow
 \end{IEEEkeywords}
 
-\section{Introduction}
-Debt denomination allocates exchange-rate risk. A borrower retaining USD-valued proceeds while owing a fixed number of local-currency units (LCU) may see the USD value of that liability decline after depreciation. The counterparty must still fund and redeem the claim. This is a redistribution of FX exposure, not consumer-price inflation or a free gain. Whether it survives financing and execution costs depends on duration, position size, accessible exchange rates, and collateral outcome.
+\section{INTRODUCTION}
+Debt denomination allocates exchange-rate risk in decentralized finance (DeFi). A borrower retaining USD-valued proceeds while owing a fixed number of local-currency units (LCU) may see the USD liability fall after depreciation, although the counterparty must still fund and redeem the claim. This redistribution of foreign-exchange (FX) exposure is not consumer-price inflation or a free gain; it depends on duration, size, accessible rates, and collateral outcome.
 
 We ask: given recorded on-chain draw sizes, dates, and selected repayment durations, what is the conditional USD cash-flow effect of a stipulated ARS- or TRY-denominated liability? A MakerDAO ETH-A draw is DAI-denominated; no mapped LCU loan or conversion occurred in the data. Our object is therefore a borrower-side counterfactual with proceeds retained in USD.
 
-The contribution is a measurement design that separates objects often conflated in a headline result: (i) selected observed lifecycles versus imposed horizons, (ii) event, urn, and principal-weighted summaries, and (iii) published reference FX versus an executable quote. The same selected starts are compared at observed and fixed endpoints, while quote timing, borrowing costs, size thresholds, and concentration are varied. A mutually exclusive collateral-sale ledger avoids charging a liquidated borrower for a later voluntary repayment. These checks do not establish adoption, peg stability, or solvency.
+The measurement design separates (i) selected observed lifecycles from imposed horizons, (ii) event, urn, and principal-weighted summaries, and (iii) reference FX from executable quotes. Same-start comparisons vary endpoints, quote timing, costs, size thresholds, and concentration. A mutually exclusive collateral-sale ledger prevents a liquidated borrower from also being charged for later repayment. These checks do not establish adoption, peg stability, or solvency.
 
 
-\section{Related Work and Research Gap}
-Currency-mismatch research establishes that debt denomination affects balance sheets but cannot be interpreted without the borrower's asset and income currency. Eichengreen, Hausmann, and Panizza distinguish currency mismatch from the institutional causes that prevent some borrowers from obtaining domestic-currency funding \cite{Eichengreen2003}. In the conventional emerging-market case, a borrower earns local currency while owing foreign currency, so depreciation raises the local burden; this balance-sheet channel is central to \cite{Cespedes2004}. Our stipulated exposure points in the other direction: proceeds remain USD-valued while debt is fixed in ARS or TRY. The conversion term changes sign for that borrower, but the lender's exposure and the cost of accessing both currencies remain.
+\section{RELATED WORK AND RESEARCH GAP}
+Currency-mismatch research shows that debt denomination must be interpreted against asset and income currency \cite{Eichengreen2003}. Conventionally, local-currency income funds foreign-currency debt, so depreciation raises the burden \cite{Cespedes2004}. Here the stipulated direction is reversed: proceeds remain USD-valued while debt is fixed in ARS or TRY. The borrower's conversion term changes sign, but lender exposure and currency-access costs remain.
 
-Borrower selection is equally important. Salomao and Varela show that firms' currency denomination choices are jointly related to investment and firm characteristics \cite{Salomao2022}. Recorded DAI draw sizes and entry dates therefore cannot represent a demand schedule for peso or lira credit. The clean-spell restriction adds another layer of selection by retaining positions whose histories are reconstructible and end in repayment. This motivates comparisons that hold entry observations fixed rather than treating all draws and clean spells as exchangeable populations.
+Currency choice is jointly related to investment and firm characteristics \cite{Salomao2022}; recorded DAI draws therefore cannot represent demand for peso or lira credit. The clean-spell restriction adds selection by retaining reconstructible, repaid positions, motivating comparisons that hold entry observations fixed.
 
-Research on DeFi lending documents transparent contract logic alongside collateral, oracle, liquidity, and execution constraints \cite{Schar2021,Werner2022}. The MakerDAO archive in \cite{Chaleenutthawut2024} supplies timestamps and debt changes but not ARS/TRY contracts. Empirical liquidation analysis shows that marked threshold breaches, liquidator incentives, auction discounts, and actual proceeds are distinct objects \cite{Qin2021}. We therefore use a collateral-sale equation only to keep repayment and liquidation accounting mutually exclusive; we do not infer a liquidation frequency from a terminal mark.
+DeFi research documents transparent contract logic alongside collateral, oracle, liquidity, and execution constraints \cite{Schar2021,Werner2022}. The MakerDAO archive supplies timestamps and debt changes, not ARS/TRY contracts \cite{Chaleenutthawut2024}. Because threshold breaches, incentives, auction discounts, and proceeds are distinct \cite{Qin2021}, our collateral-sale equation enforces mutually exclusive accounting without inferring liquidation frequency.
 
-Stablecoin work studies redemption, arbitrage, collateral, and backing at the system level \cite{Lyons2023,KlagesMundt2022,Gorton2023}. A reduced USD mark on one hypothetical borrower's debt does not by itself measure token stability, reserve adequacy, or issuer equity. The gap addressed here is narrower: no prior result in these literatures tells us whether a MakerDAO-based LCU counterfactual survives observed short spell lengths, sample-composition controls, publication-date FX marks, repeated draws, and principal concentration. Our contribution is this reproducible measurement boundary, not a new exchange-rate mechanism or evidence for a deployed protocol.
+Stablecoin work instead studies system-level redemption, arbitrage, collateral, and backing \cite{Lyons2023,KlagesMundt2022,Gorton2023}. A lower USD debt mark does not measure stability, reserves, or issuer equity. We ask whether a MakerDAO-based LCU counterfactual survives short spells, sample controls, publication-date FX marks, repeated draws, and principal concentration. The contribution is a reproducible measurement boundary, not evidence for a deployed protocol.
 
-\section{Data and Methodology}
+\section{DATA AND METHODOLOGY}
 \subsection{Draws, clean spells, and FX marks}
 The public trace archive accompanying \cite{Chaleenutthawut2024} contains 4,466,880 successful MakerDAO Vat traces. Using the documented \texttt{frob} debt-change calculation \cite{SkyVat}, we retain 130,742 positive ETH-A draws of at least 1 DAI from January 2020 to July 2023, totaling 13.318 billion DAI in 16,846 urn identifiers. A draw is an event, not an independent borrower or complete lifecycle; an urn is a vault identifier, not a verified person. The archive excludes top-level calls, so reconstructed histories can be incomplete.
 
@@ -77,7 +92,7 @@ Table~\ref{tab:sample} makes the selection sequence explicit. The reconstructed 
 \centering
 \caption{Auditable sample construction.}
 \label{tab:sample}
-\scriptsize
+\footnotesize
 \begin{tabular}{lr}
 \toprule
 Stage & Count \\
@@ -96,7 +111,9 @@ Selected spells with FX coverage & 7,105 \\
 \end{tabular}
 \end{table}
 
-For fixed horizons, $E_t$ denotes LCU per USD from archived OECD monthly averages distributed through FRED \cite{FREDARS,FREDTRY}. For selected short spells, we use BCRA's daily A3500 wholesale ARS/USD reference \cite{BCRA} and ECB TRY/EUR divided by USD/EUR \cite{ECB}. Each UTC event uses the latest publication date no later than the event date. The median quote lag is zero days, its 95th percentile two days, and maximum four days. A strictly prior-date sensitivity reduces same-day publication ambiguity. Neither rule proves a simultaneously executable borrower rate, especially under Argentine exchange controls.
+For fixed horizons, $E_t$ is LCU per USD from archived OECD monthly averages distributed through FRED \cite{FREDARS,FREDTRY}. Short spells use BCRA's daily A3500 ARS/USD reference \cite{BCRA} and ECB TRY/EUR divided by USD/EUR \cite{ECB}. Each UTC event uses the latest publication no later than the event date; median, 95th-percentile, and maximum quote lags are zero, two, and four days. A prior-date sensitivity reduces same-day ambiguity but cannot prove executable access.
+
+Fig.~\ref{fig:duration} shows the selected-spell duration distribution used for both currencies.
 
 \begin{figure}[t]
   \centering
@@ -116,9 +133,9 @@ An opening fee $fP_i$ is paid externally, conversion friction $s$ applies at ent
 B_i^{\mathrm{repay}}=P_i-fP_i-sP_i-\frac{g}{2}-D_i(t)-sD_i(t)-\frac{g}{2}.
 \label{eq:benefit}
 \end{equation}
-Proceeds are retained at USD par with no investment return. Thus $B_i$ is neither investor profit nor welfare. The base case uses $r=20\%$, $f=0.5\%$, $s=0.3\%$ each way, and $g=\$40$. These are transparent scenarios, not observed prices for an LCU protocol.
+Substituting \eqref{eq:debt} into \eqref{eq:benefit}, proceeds are retained at USD par with no investment return; $B_i$ is neither investor profit nor welfare. The base case uses $r=20\%$, $f=0.5\%$, $s=0.3\%$ each way, and $g=\$40$: transparent scenarios, not observed LCU-protocol prices.
 
-Collateral sale and repayment are mutually exclusive. If collateral marked $V_{i,\tau}$ is sold with haircut $a$, sale proceeds are $S_{i,\tau}=(1-a)V_{i,\tau}$, recovery is $R_{i,\tau}=\min(S_{i,\tau},D_i(\tau))$, and nonrecourse shortfall is $W_{i,\tau}=[D_i(\tau)-S_{i,\tau}]_+$. A penalty is collected only from surplus. The liquidated borrower does not also pay debt again at the planned horizon. Because the data do not reveal sale time, oracle state, or auction proceeds, this ledger defines accounting but yields no branch probability or expected return.
+Collateral sale and repayment are mutually exclusive. For collateral mark $V_{i,\tau}$ and haircut $a$, sale proceeds are $S_{i,\tau}=(1-a)V_{i,\tau}$, recovery is $R_{i,\tau}=\min(S_{i,\tau},D_i(\tau))$, and nonrecourse shortfall is $W_{i,\tau}=[D_i(\tau)-S_{i,\tau}]_+$. Penalty comes only from surplus, and sale precludes another debt payment. Unobserved sale time, oracle state, and auction proceeds prevent a branch probability or expected return.
 
 \subsection{Comparisons}
 We distinguish: (1) selected spells at their observed endpoints using daily references; (2) the same 7,105 starts assigned fixed OECD/FRED endpoints; and (3) all 130,742 draw starts assigned those endpoints. The second versus third comparison fixes horizon and FX source while changing sample. The first versus second fixes membership but changes duration and the part of FX history sampled; it is not a causal duration experiment.
@@ -126,11 +143,9 @@ We distinguish: (1) selected spells at their observed endpoints using daily refe
 We report medians, positive shares, and $\sum_iB_i/\sum_iP_i$. The last is a signed principal-weighted ratio, not an average borrower return. Dependence checks use first draw per urn and within-urn principal-weighted aggregates. Further checks vary annual rate (5--120\%), gas (USD 0--80), conversion friction (0--1\% each way), minimum principal, quote-date rule, and an illustrative ARS access-rate wedge.
 
 \subsection{Reproducibility and validation}
-The replication package preserves the processed event and lifecycle files, archived daily and monthly FX inputs, source query, file checksums, generated CSV tables, and plotting code. Transaction hash and urn remain attached to each decoded event, enabling a result row to be traced back to the processed source. The analysis program regenerates sample construction, duration, rate, size, concentration, and terminal-screen outputs from the tracked inputs. Separate unit tests verify voluntary-repayment and mutually exclusive collateral-sale identities, including surplus, shortfall, fee timing, and the absence of a second debt payment after sale.
+The package preserves processed events and lifecycles, archived FX inputs, the source query, checksums, generated tables, and plotting code. Transaction hash and urn link decoded events to results; programs regenerate all reported checks, and unit tests verify mutually exclusive repayment and sale identities. Reproduction establishes the mapping from disclosed inputs, not archive completeness or market access.
 
-This audit trail does not eliminate source limitations. In particular, checksums establish which archive was analyzed, not whether omitted top-level calls are economically irrelevant. Similarly, exact reproduction of an official-rate counterfactual does not demonstrate that the reference was accessible. Reproducibility here means that each reported mapping follows from disclosed inputs and conventions; it does not convert a conditional scenario into an observed market outcome.
-
-\section{Results}
+\section{RESULTS}
 \subsection{Duration, sample, and FX frequency}
 Table~\ref{tab:horizon} contains the central comparison. At observed lengths and daily references, median net effects are $-2.86\%$ for ARS and $-4.30\%$ for TRY; only 9.85\% and 15.57\% are positive. Monthly marks give $-3.00\%$ and $-4.14\%$. For 57.21\% of spells both endpoints fall in one month, mechanically imposing zero monthly FX movement on that subset.
 
@@ -140,7 +155,7 @@ Table~\ref{tab:frequency} separates data frequency from source. Arithmetic month
 \centering
 \caption{FX frequency/source check on the same spells (percent).}
 \label{tab:frequency}
-\scriptsize
+\footnotesize
 \begin{tabular}{llrrr}
 \toprule
 FX & Endpoint marks & Gross & Net & Positive \\
@@ -189,7 +204,7 @@ The complete rate pattern in Table~\ref{tab:rate} also shows that the positive s
 \centering
 \caption{Observed-spell annual-rate sensitivity (percent).}
 \label{tab:rate}
-\scriptsize
+\footnotesize
 \begin{tabular}{crrrr}
 \toprule
 & \multicolumn{2}{c}{ARS} & \multicolumn{2}{c}{TRY} \\
@@ -211,7 +226,7 @@ Duration bands are not monotone evidence that lengthening a given position impro
 \centering
 \caption{Selected spell results by duration (percent).}
 \label{tab:durationbands}
-\scriptsize
+\footnotesize
 \begin{tabular}{crrrr}
 \toprule
 & \multicolumn{2}{c}{ARS} & \multicolumn{2}{c}{TRY} \\
@@ -233,7 +248,7 @@ Table~\ref{tab:accounting} explains why a negative median can coexist with a pos
 \centering
 \caption{Principal-weighted cash-flow contributions (percentage points).}
 \label{tab:accounting}
-\scriptsize
+\footnotesize
 \begin{tabular}{llrrrrrr}
 \toprule
 FX & Sample & Gross & Int. & Fee & Swap & Gas & Net \\
@@ -252,7 +267,7 @@ Repeated activity is substantial: 36.93\% of urns have one eligible draw, wherea
 \centering
 \caption{Twelve-month net benefit by unit (percent).}
 \label{tab:unit}
-\scriptsize
+\footnotesize
 \begin{tabular}{llrrr}
 \toprule
 FX & Unit & $N$ & Median & Weighted \\
@@ -268,13 +283,13 @@ TRY & Urn aggregate & 16,846 & $-.43$ & 27.95 \\
 \end{table}
 
 \subsection{Size and concentration}
-Observed-duration medians remain negative at every tested size floor, reaching $-1.11\%$ (ARS) and $-1.16\%$ (TRY) above USD 10,000. In contrast, full-sample 12-month medians rise from 2.67\% and 6.59\% at the USD 1 floor to 3.14\% and 33.09\% above USD 10,000. Fixed gas explains only part of this: the share of 2021 openings rises from 38.41\% to 64.39\%, changing the sampled FX path.
+Table~\ref{tab:size} shows negative observed-duration medians at every size floor, reaching $-1.11\%$ (ARS) and $-1.16\%$ (TRY) above USD 10,000. Full-sample 12-month medians instead rise from 2.67\% and 6.59\% to 3.14\% and 33.09\%. Fixed gas explains only part: the 2021 opening share rises from 38.41\% to 64.39\%, changing the FX path.
 
 \begin{table}[t]
 \centering
 \caption{Median net by minimum principal (percent).}
 \label{tab:size}
-\scriptsize
+\footnotesize
 \begin{tabular}{crrrr}
 \toprule
 & \multicolumn{2}{c}{ARS} & \multicolumn{2}{c}{TRY} \\
@@ -300,16 +315,16 @@ Time concentration is similarly material. October 2021 contributes 13.39\% of th
   \label{fig:months}
 \end{figure}
 
-\section{Discussion and Limitations}
+\section{DISCUSSION AND LIMITATIONS}
 The conditional answer is narrow. Selected repaid spells yield negative median USD differences because short exposure leaves little gross FX movement to offset interest, fee, two conversions, and gas. Positive long-horizon medians require imposed survival and depend strongly on entry cohorts. Descriptive comparisons cannot assign a causal share of the difference to duration alone.
 
-Official rates are the first-order implementation limitation. If an accessible ARS rate is $E_t^{\mathrm{access}}=w_tE_t^{\mathrm{official}}$, the gross effect becomes $1-(w_0/w_t)(E_0/E_t)$. A constant wedge cancels under symmetric entry and exit, but a changing wedge can reverse the sign. A stipulated 10\% increase in the exit-to-entry wedge makes the selected ARS median positive (6.21\%), whereas a 20\% decrease produces $-27.82\%$. These are algebraic scenarios, not estimates of a parallel-market path.
+Official rates are the first-order implementation limit. If $E_t^{\mathrm{access}}=w_tE_t^{\mathrm{official}}$, the gross effect is $1-(w_0/w_t)(E_0/E_t)$. A constant wedge cancels, but a changing wedge can reverse the sign. Table~\ref{tab:wedge} reports algebraic scenarios, not estimates of a parallel-market path: a 10\% exit-to-entry wedge increase gives a 6.21\% selected ARS median, whereas a 20\% decrease gives $-27.82\%$.
 
 \begin{table}[t]
 \centering
 \caption{Illustrative ARS access-wedge sensitivity.}
 \label{tab:wedge}
-\scriptsize
+\footnotesize
 \begin{tabular}{crr}
 \toprule
 Exit/entry wedge $w_t/w_0$ & Median net & Positive \\
@@ -323,7 +338,7 @@ Exit/entry wedge $w_t/w_0$ & Median net & Positive \\
 \end{tabular}
 \end{table}
 
-The wedge sensitivity is intentionally asymmetric in time: it alters the relative accessible premium at exit while preserving the official observations. It should not be read as a confidence interval. A real conversion channel may also have different entry and exit fees, quantitative restrictions, settlement delays, or insufficient depth. Those features require transaction-level market data rather than a wider parameter grid.
+The asymmetric wedge changes the exit premium while preserving official observations; it is not a confidence interval. Real channels may also have unequal fees, restrictions, delays, or insufficient depth, requiring transaction-level data.
 
 Borrower benefit is not issuer capital. With performing loan claims $A_t^{\rm loan}$, cash from completed recoveries $A_t^{\rm recovery}$, unrestricted reserves $R_t$, redemption liabilities $Q_t^{\rm redeem}$, and other obligations $Q_t^{\rm other}$, a schematic USD-marked identity is
 \begin{equation}
@@ -331,37 +346,27 @@ K_t=A_t^{\rm loan}+A_t^{\rm recovery}+R_t-Q_t^{\rm redeem}-Q_t^{\rm other}.
 \end{equation}
 A completed sale replaces the claim with recovery; collateral is not a free asset in addition to the loan claim. No hypothetical LCU liabilities, reserves, redemption records, or auction proceeds are observed, so $K_t$ cannot be estimated \cite{BIS2023,Arner2020}.
 
-Other limits include selected clean spells, omitted top-level calls, repeated draws, shared calendar shocks, no verified identities, and no transaction-time executable quotes. The model stipulates USD-held proceeds, costs, interest, nonrecourse close-out, and fixed horizons. It omits market impact, taxes, borrower choice, token liquidity, within-horizon collateral paths, oracle states, and auction settlement. Accordingly, there is no causal effect, independent-borrower confidence interval, liquidation probability, expected return, peg test, or solvency estimate.
-
-As a boundary check, a terminal-only collateral ratio was evaluated at month 12 under stipulated 10, 25, 40, and 60\% collateral declines, initial collateral ratios of 150, 175, and 200\%, and a 150\% threshold. With a 175\% initial ratio and 25\% terminal decline, 59.92\% of ARS mappings and 53.41\% of TRY mappings lie below the threshold. These are event shares under a deterministic terminal mark, not probabilities of earlier liquidation, executed sale, or expected borrower return. Without the within-period collateral path, the screen cannot alter any voluntary-repayment result.
+Limits include selected clean spells, omitted top-level calls, repeated draws, shared shocks, no verified identities, and no executable quotes. The model stipulates USD-held proceeds, costs, nonrecourse close-out, and horizons while omitting market impact, taxes, choice, liquidity, collateral paths, oracle states, and auctions. It therefore estimates no causal effect, liquidation probability, expected return, peg test, or solvency. A terminal-only boundary check with a 175\% initial ratio, 25\% decline, and 150\% threshold places 59.92\% of ARS and 53.41\% of TRY mappings below threshold; these deterministic event shares are not liquidation probabilities and cannot change repayment results without within-period paths.
 
 \subsection{Requirements for a deployable evaluation}
-A protocol-level follow-up would need to replace four stipulated layers with observations. First, conversion data should contain transaction time, side, venue, size, fees, settlement restrictions, and both quoted and executed LCU/USD rates. This is especially important where an official reference and an accessible retail or parallel rate diverge. Second, loan records should identify the contract's actual denomination, interest accrual, intermediate payments, refinancing, voluntary closure, and borrower-relevant fees. Linking an on-chain vault to a person is unnecessary for cash-flow reconstruction, but repeated vault control and selection must be modeled before making borrower-population claims.
+A protocol evaluation must replace four stipulated layers with observations: executed conversion rates, venues, sizes, fees, restrictions, and settlement; actual loan denomination, accrual, payments, refinancing, and closure; full collateral and oracle paths, trigger, sale, penalty, gas, recovery, and recourse; and an issuer balance sheet covering claims, recoveries, reserves, supply, redemptions, and senior obligations. The present cash-flow identities, endpoint rules, sample units, and decompositions can transform such records, but this archive cannot establish market access, adoption, or contract survival. A pilot should report execution feasibility and balance-sheet effects beside borrower outcomes.
 
-Third, collateral analysis requires the full marked path, oracle updates, liquidation trigger, sale time, auction discount, penalty, gas, recovered amount, and any legal recourse beyond posted collateral. Those records would turn the mutually exclusive ledger into observed branch cash flows and would permit duration models that include liquidation rather than selecting repaid spells. Fourth, issuer analysis needs a consistently marked balance sheet: performing claims, completed recoveries, unrestricted reserves, token supply, redemption requests, settlement, and other senior obligations. These data are distinct from borrower cash flows and should not be inferred from them.
-
-The present outputs can serve as preregistered transformations for such data: the cash-flow identities, endpoint rules, sample-unit alternatives, and weighted decompositions are already explicit. What cannot be preregistered from this archive is market access, adoption, or the distribution of contract survival under an LCU design. A future pilot should therefore report execution feasibility and balance-sheet effects alongside borrower-side results rather than treating nominal debt erosion as a standalone performance metric.
-
-\section{Conclusion}
-The 7,105 selected clean, repaid MakerDAO spells last a median 6.95 days. Under hypothetical LCU debt, published daily FX references, and the illustrative 20\% rate, median net effects are $-2.86\%$ (ARS) and $-4.30\%$ (TRY); earlier-date and low-cost checks leave them negative. Full-sample 12-month medians of 2.67\% and 6.59\% describe imposed horizons, while the same selected starts yield 0.56\% and $-4.70\%$. Event, urn, and principal-weighted summaries can differ in sign, and pooled outcomes are concentrated among large draws.
-
-The evidence therefore supports an accounting mechanism with sharply bounded empirical interpretation, not demonstrated executable gains or protocol solvency. Priorities for future work are transaction-time FX and liquidity data, fuller debt histories, observed borrower and lender selection, collateral paths, auction settlements, and issuer liability and redemption records. Code, processed data, archived FX inputs, checksums, and generated tables are available at \url{https://github.com/nikorokni/inflation-driven-debt-erosion-defi}.
-
-\section*{Declarations}
-\textit{Conflict of interest:} none reported. \textit{Funding:} no external funding reported. \textit{Ethics:} the analysis uses public blockchain traces and published aggregate exchange-rate references.
+\section{CONCLUSION}
+The selected spells last a median 6.95 days. With hypothetical LCU debt, daily FX references, and a 20\% rate, median effects are $-2.86\%$ (ARS) and $-4.30\%$ (TRY). Full-sample 12-month medians of 2.67\% and 6.59\% are imposed scenarios; the same selected starts yield 0.56\% and $-4.70\%$. Results vary by event, urn, and capital weighting and are concentrated among large draws. The evidence supports a bounded accounting mechanism, not executable gains or solvency. Future work needs transaction-time FX, complete debt and collateral paths, auction settlements, and issuer balance sheets. Reproducibility materials are available at \url{https://github.com/nikorokni/inflation-driven-debt-erosion-defi}.
 
 \balance
+\renewcommand{\refname}{REFERENCES}
 \begin{thebibliography}{00}
+\bibitem{Eichengreen2003} B. Eichengreen, R. Hausmann, and U. Panizza, ``Currency mismatches, debt intolerance and original sin,'' NBER Working Paper 10036, 2003.
+\bibitem{Cespedes2004} L. F. C\'espedes, R. Chang, and A. Velasco, ``Balance sheets and exchange rate policy,'' \emph{Amer. Econ. Rev.}, vol. 94, no. 4, pp. 1183--1193, 2004.
+\bibitem{Salomao2022} J. Salomao and L. Varela, ``Exchange rate exposure and firm dynamics,'' \emph{Rev. Econ. Stud.}, vol. 89, no. 1, pp. 481--514, 2022.
 \bibitem{Schar2021} F. Sch\"ar, ``Decentralized finance: On blockchain- and smart contract-based financial markets,'' \emph{Federal Reserve Bank of St. Louis Review}, vol. 103, no. 2, pp. 153--174, 2021.
 \bibitem{Werner2022} S. M. Werner \emph{et al.}, ``SoK: Decentralized finance (DeFi),'' in \emph{Proc. ACM AFT}, 2022, pp. 30--46.
+\bibitem{Chaleenutthawut2024} Y. Chaleenutthawut \emph{et al.}, ``Loan portfolio dataset from MakerDAO blockchain project,'' \emph{IEEE Access}, vol. 12, pp. 24843--24854, 2024.
 \bibitem{Qin2021} K. Qin, L. Zhou, P. Gamito, P. Jovanovic, and A. Gervais, ``An empirical study of DeFi liquidations: Incentives, risks, and instabilities,'' in \emph{Proc. ACM IMC}, 2021, pp. 336--350.
 \bibitem{Lyons2023} R. K. Lyons and G. Viswanath-Natraj, ``What keeps stablecoins stable?'' \emph{J. Int. Money Finance}, vol. 131, p. 102777, 2023.
 \bibitem{KlagesMundt2022} A. Klages-Mundt and A. Minca, ``While stability lasts: A stochastic model of noncustodial stablecoins,'' \emph{Math. Finance}, vol. 32, no. 4, pp. 943--981, 2022.
 \bibitem{Gorton2023} G. B. Gorton and J. Y. Zhang, ``Taming wildcat stablecoins,'' \emph{Univ. Chicago Law Rev.}, vol. 90, no. 3, pp. 909--971, 2023.
-\bibitem{Eichengreen2003} B. Eichengreen, R. Hausmann, and U. Panizza, ``Currency mismatches, debt intolerance and original sin,'' NBER Working Paper 10036, 2003.
-\bibitem{Cespedes2004} L. F. C\'espedes, R. Chang, and A. Velasco, ``Balance sheets and exchange rate policy,'' \emph{Amer. Econ. Rev.}, vol. 94, no. 4, pp. 1183--1193, 2004.
-\bibitem{Salomao2022} J. Salomao and L. Varela, ``Exchange rate exposure and firm dynamics,'' \emph{Rev. Econ. Stud.}, vol. 89, no. 1, pp. 481--514, 2022.
-\bibitem{Chaleenutthawut2024} Y. Chaleenutthawut \emph{et al.}, ``Loan portfolio dataset from MakerDAO blockchain project,'' \emph{IEEE Access}, vol. 12, pp. 24843--24854, 2024.
 \bibitem{SkyVat} Sky Protocol, ``Vat (core accounting),'' 2026. [Online]. Available: \url{https://developers.skyeco.com/protocol/core/vat/}
 \bibitem{FREDARS} OECD, ``National currency/USD: Argentina [ARGCCUSMA02STM],'' FRED, 2026.
 \bibitem{FREDTRY} OECD, ``National currency/USD: T\"urkiye [CCUSMA02TRM618N],'' FRED, 2026.
